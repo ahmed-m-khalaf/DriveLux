@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #D4AF37;
+  --color-primary-hover: #C5A028;
+  --color-dark: #0A0A0A;
+  --color-dark-secondary: #1A1A1A;
+  --color-dark-tertiary: #2A2A2A;
+  --color-accent: #D4AF37;
+  --color-text-secondary: #A0A0A0;
+
+  --font-sans: 'Rajdhani', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Audiowide', cursive;
+
+  --animate-fade-in-up: fade-in-up 0.8s ease-out both;
+  --animate-fade-in-up-delay: fade-in-up 0.8s ease-out 0.2s both;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  html,
+  body {
+    @apply bg-dark text-white font-sans min-h-screen antialiased;
+  }
+
+  #root {
+    @apply min-h-screen flex flex-col;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-dark-secondary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-dark-tertiary);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+}
